@@ -1,0 +1,31 @@
+{
+  "name": "KoraStore — Free Android App Marketplace",
+  "short_name": "KoraStore",
+  "description": "Independent free Android application marketplace where developers publish apps with zero fees and users discover, inspect, and download verified releases.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#080B18",
+  "background_color": "#04071B",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/korastore-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

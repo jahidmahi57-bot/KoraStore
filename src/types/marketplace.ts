@@ -366,6 +366,6 @@ export const BLUEPRINT_LIMITS = {
 } as const;
 
 export const MARKETPLACE_ASSETS = {
-  heroBanner: '/src/assets/images/hero_marketplace_banner_1798279563922.jpg',
-  onboardingShowcase: '/src/assets/images/onboarding_showcase_1798279566476.jpg',
+  heroBanner: '/assets/aistudio/file_00000000f97892119875e01d57f4414c_7d0cd38c.png',
+  onboardingShowcase: '/assets/aistudio/file_00000000f97892119875e01d57f4414c_7d0cd38c.png',
 } as const;

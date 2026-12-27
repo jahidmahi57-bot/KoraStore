@@ -45,67 +45,79 @@ export function HomeScreen() {
   return (
     <div className="space-y-10">
       {/* Hero Banner */}
-      <section className="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800/80 bg-[#0B1120] min-h-[260px] flex items-center">
-        <img
-          src={MARKETPLACE_ASSETS.heroBanner}
-          alt="KoraStore featured Android marketplace showcase"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover opacity-85"
+      <section className="relative rounded-3xl overflow-hidden border border-[#293750] bg-gradient-to-br from-[#060A18] via-[#0B1228] to-[#120D2D]">
+        <div
+          className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full blur-3xl opacity-35"
+          style={{
+            background: 'radial-gradient(circle, rgba(40,100,240,0.65) 0%, rgba(121,87,245,0.45) 55%, transparent 75%)',
+          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#070B16]/95 via-[#070B16]/80 to-[#070B16]/35" />
-        <div className="relative z-10 p-6 sm:p-10 lg:p-12 max-w-2xl">
-          <p className="text-xs font-medium text-blue-300 mb-3">
-            Independent Android Marketplace · 100% Free to Publish
-          </p>
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.1] text-balance">
-            Free for everyone to publish &amp; discover.
-          </h1>
-          <p className="text-sm sm:text-base text-slate-300 mt-4 leading-relaxed max-w-xl">
-            Explore community-built Android apps or publish your own release completely free — no developer fee required. Download straight from verified HTTPS links or APK releases.
-          </p>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 p-6 sm:p-10 lg:p-12">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-medium text-[#36C5F0] mb-3">
+              Independent Android Marketplace · 100% Free to Publish
+            </p>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.1] text-balance">
+              Free for everyone to publish &amp; discover.
+            </h1>
+            <p className="text-sm sm:text-base text-[#AAB8CC] mt-4 leading-relaxed max-w-xl">
+              Explore community-built Android apps or publish your own release completely free — no developer fee required. Download straight from verified HTTPS links or APK releases.
+            </p>
 
-          <form onSubmit={handleHeroSearch} className="mt-6 flex flex-col sm:flex-row gap-2.5 max-w-xl">
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="search"
-                value={heroSearch}
-                onChange={(e) => setHeroSearch(e.target.value)}
-                placeholder="Search apps, developers, or categories"
-                className="w-full h-11 pl-10 pr-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 backdrop-blur-sm"
-              />
-            </div>
-            <button
-              type="submit"
-              className="h-11 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
-            >
-              Search
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setEditingSubmissionId(null);
-                navigate(user ? 'submit-app' : 'login');
-              }}
-              className="h-11 px-4 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 text-white text-sm font-medium inline-flex items-center justify-center gap-1.5 backdrop-blur-sm transition-colors whitespace-nowrap shrink-0"
-            >
-              <Upload className="w-4 h-4" />
-              Publish App Free
-            </button>
-          </form>
-
-          {isOwnerAdmin && (
-            <div className="mt-4">
+            <form onSubmit={handleHeroSearch} className="mt-6 flex flex-col sm:flex-row gap-2.5 max-w-xl">
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-[#AAB8CC] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="search"
+                  value={heroSearch}
+                  onChange={(e) => setHeroSearch(e.target.value)}
+                  placeholder="Search apps, developers, or categories"
+                  className="w-full h-11 pl-10 pr-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-[#AAB8CC] text-sm focus:outline-none focus:ring-2 focus:ring-[#36C5F0] backdrop-blur-sm"
+                />
+              </div>
+              <button
+                type="submit"
+                className="h-11 px-5 rounded-xl nova-gradient-primary kora-btn-vip text-white text-sm font-semibold whitespace-nowrap shrink-0"
+              >
+                Search
+              </button>
               <button
                 type="button"
-                onClick={() => setMode('admin')}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-violet-300 hover:text-violet-200 transition-colors"
+                onClick={() => {
+                  setEditingSubmissionId(null);
+                  navigate(user ? 'submit-app' : 'login');
+                }}
+                className="h-11 px-4 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 text-white text-sm font-medium inline-flex items-center justify-center gap-1.5 backdrop-blur-sm transition-colors whitespace-nowrap shrink-0"
               >
-                <ShieldCheck className="w-4 h-4" />
-                Open Owner Admin Console
+                <Upload className="w-4 h-4" />
+                Publish App Free
               </button>
+            </form>
+
+            {isOwnerAdmin && (
+              <div className="mt-4">
+                <button
+                  type="button"
+                  onClick={() => setMode('admin')}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A78BFA] hover:text-white transition-colors"
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  Open Owner Admin Console
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div className="lg:col-span-5 flex items-center justify-center">
+            <div className="w-full max-w-md rounded-2xl overflow-hidden bg-black border border-[#293750]/80 shadow-2xl shadow-[#2864F0]/25">
+              <img
+                src={MARKETPLACE_ASSETS.heroBanner}
+                alt="KoraStore — Free Android App Marketplace"
+                draggable={false}
+                className="w-full aspect-video object-contain select-none"
+              />
             </div>
-          )}
+          </div>
         </div>
       </section>
 
@@ -136,15 +148,15 @@ export function HomeScreen() {
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 kora-stagger-grid">
             {categories.slice(0, 6).map((cat) => (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => navigate('categories', { categoryId: cat.id })}
-                className="group rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#0F1629] hover:border-blue-500/50 p-4 text-left transition-colors"
+                className="group kora-card-interactive rounded-2xl border border-slate-200 dark:border-[#293750] bg-white dark:bg-[#151F35] hover:border-[#36C5F0]/50 p-4 text-left"
               >
-                <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <div className="w-9 h-9 rounded-xl bg-[#2864F0]/15 text-[#2864F0] dark:text-[#36C5F0] flex items-center justify-center mb-3 group-hover:bg-gradient-to-br group-hover:from-[#2864F0] group-hover:to-[#7957F5] group-hover:text-white transition-all duration-200">
                   <CategoryIcon iconKey={cat.iconKey} className="w-4 h-4" />
                 </div>
                 <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{cat.name}</p>
@@ -196,7 +208,7 @@ export function HomeScreen() {
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 kora-stagger-grid">
               {popularApps.map((app) => (
                 <AppCard key={app.id} app={app} />
               ))}
@@ -219,7 +231,7 @@ export function HomeScreen() {
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 kora-stagger-grid">
               {trendingApps.map((app) => (
                 <AppCard key={app.id} app={app} />
               ))}
@@ -242,7 +254,7 @@ export function HomeScreen() {
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 kora-stagger-grid">
               {recentApps.map((app) => (
                 <AppCard key={app.id} app={app} compact />
               ))}
@@ -415,7 +427,7 @@ export function SearchScreen() {
           }}
         />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 kora-stagger-grid">
           {results.map((app) => (
             <AppCard key={app.id} app={app} />
           ))}
@@ -460,7 +472,7 @@ export function CategoriesScreen() {
           description="Categories added to the marketplace will appear here automatically."
         />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 kora-stagger-grid">
           {categories.map((cat) => {
             const count = apps.filter((a) => a.categoryId === cat.id).length;
             const selected = activeCat?.id === cat.id;
@@ -469,10 +481,10 @@ export function CategoriesScreen() {
                 key={cat.id}
                 type="button"
                 onClick={() => navigate('categories', { categoryId: selected ? '' : cat.id })}
-                className={`rounded-2xl border p-5 text-left transition-colors ${
+                className={`kora-card-interactive rounded-2xl border p-5 text-left ${
                   selected
-                    ? 'border-blue-500 bg-blue-500/10'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F1629] hover:border-blue-500/50'
+                    ? 'border-[#36C5F0] bg-[#2864F0]/10 shadow-[0_0_0_1px_rgba(54,197,240,0.3)]'
+                    : 'border-slate-200 dark:border-[#293750] bg-white dark:bg-[#151F35] hover:border-[#36C5F0]/50'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -502,7 +514,7 @@ export function CategoriesScreen() {
             description="Select another category or check back when new listings are published."
           />
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 kora-stagger-grid">
             {filteredApps.map((app) => (
               <AppCard key={app.id} app={app} />
             ))}
@@ -534,7 +546,7 @@ export function PopularAppsScreen() {
       ) : list.length === 0 ? (
         <EmptyState icon={<Flame className="w-6 h-6" />} title="No popular apps yet" description="Published popular apps will appear here." />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 kora-stagger-grid">
           {list.map((app) => (
             <AppCard key={app.id} app={app} />
           ))}
@@ -565,7 +577,7 @@ export function TrendingAppsScreen() {
       ) : list.length === 0 ? (
         <EmptyState icon={<TrendingUp className="w-6 h-6" />} title="No trending apps yet" description="Published trending apps will appear here." />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 kora-stagger-grid">
           {list.map((app) => (
             <AppCard key={app.id} app={app} />
           ))}
@@ -596,7 +608,7 @@ export function RecentAppsScreen() {
       ) : list.length === 0 ? (
         <EmptyState icon={<Clock className="w-6 h-6" />} title="No recent listings" description="Newly published apps will appear here first." />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 kora-stagger-grid">
           {list.map((app) => (
             <AppCard key={app.id} app={app} />
           ))}

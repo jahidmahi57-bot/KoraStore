@@ -24,12 +24,14 @@
     --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --kora-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   html {
     font-family: var(--font-body);
     scroll-behavior: smooth;
     background-color: #080B18;
+    -webkit-tap-highlight-color: transparent;
   }
 
   html:not(.dark) {
@@ -38,6 +40,14 @@
 
   body {
     overflow-x: hidden;
+  }
+
+  button, a, [role="button"] {
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.975);
   }
 
   h1, h2, h3, h4, .font-display {
@@ -49,8 +59,9 @@
   }
 }
 
+/* VIP KoraStore Gradients */
 .nova-gradient-primary {
-  background: linear-gradient(135deg, #2864F0 0%, #7957F5 100%);
+  background: linear-gradient(135deg, #2864F0 0%, #5B5BF5 52%, #7957F5 100%);
 }
 
 .nova-gradient-highlight {
@@ -59,6 +70,232 @@
 
 .nova-gradient-success {
   background: linear-gradient(135deg, #0B4F3E 0%, #20C997 100%);
+}
+
+/* Subtle Flagship Ambient Dark Aura */
+.dark .kora-ambient-bg {
+  background-image:
+    radial-gradient(60rem 26rem at 12% -6%, rgba(40, 100, 240, 0.14), transparent 62%),
+    radial-gradient(48rem 24rem at 88% -8%, rgba(121, 87, 245, 0.13), transparent 62%),
+    radial-gradient(36rem 20rem at 50% 2%, rgba(54, 197, 240, 0.06), transparent 65%);
+}
+
+/* Hardware-Accelerated Screen & Tab Transitions */
+@keyframes koraScreenEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.kora-screen-enter {
+  animation: koraScreenEnter 0.2s var(--kora-ease) both;
+  will-change: transform, opacity;
+}
+
+/* Fast Staggered Play-Store Card Entrance */
+@keyframes koraCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.kora-stagger-grid > * {
+  animation: koraCardIn 0.22s var(--kora-ease) both;
+}
+.kora-stagger-grid > *:nth-child(2) { animation-delay: 20ms; }
+.kora-stagger-grid > *:nth-child(3) { animation-delay: 40ms; }
+.kora-stagger-grid > *:nth-child(4) { animation-delay: 60ms; }
+.kora-stagger-grid > *:nth-child(5) { animation-delay: 80ms; }
+.kora-stagger-grid > *:nth-child(n+6) { animation-delay: 100ms; }
+
+/* VIP Splash Screen Effects */
+@keyframes koraSplashLogo {
+  0% {
+    opacity: 0;
+    transform: scale(0.76) translate3d(0, 12px, 0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes koraHaloPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes koraRiseText {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes koraLoadBar {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.kora-splash-logo {
+  animation: koraSplashLogo 0.36s var(--kora-ease) both;
+}
+
+.kora-halo-pulse {
+  animation: koraHaloPulse 1.8s ease-in-out infinite;
+}
+
+.kora-splash-text {
+  animation: koraRiseText 0.3s var(--kora-ease) 0.08s both;
+}
+
+.kora-splash-sub {
+  animation: koraRiseText 0.3s var(--kora-ease) 0.14s both;
+}
+
+.kora-load-bar {
+  animation: koraLoadBar 0.75s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Tactile Card Lift & Glow */
+.kora-card-interactive {
+  transition: transform 0.2s var(--kora-ease), border-color 0.2s ease, box-shadow 0.22s ease, background-color 0.2s ease;
+  will-change: transform;
+}
+
+.kora-card-interactive:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 12px 28px -12px rgba(40, 100, 240, 0.35), 0 0 0 1px rgba(54, 197, 240, 0.25);
+}
+
+.kora-card-interactive:active {
+  transform: scale(0.985) translate3d(0, 0, 0);
+  transition-duration: 0.09s;
+}
+
+/* VIP Primary Button Press & Subtle Sheen */
+.kora-btn-vip {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.16s var(--kora-ease), box-shadow 0.2s ease, filter 0.18s ease;
+}
+
+.kora-btn-vip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.55s var(--kora-ease);
+  pointer-events: none;
+}
+
+.kora-btn-vip:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+.kora-btn-vip:hover {
+  box-shadow: 0 8px 24px -8px rgba(40, 100, 240, 0.55);
+}
+
+.kora-btn-vip:active {
+  transform: scale(0.97);
+  transition-duration: 0.08s;
+}
+
+/* Modal & Toast Entrances */
+@keyframes koraModalEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes koraFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes koraToastEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.kora-modal-backdrop {
+  animation: koraFadeIn 0.18s ease-out both;
+}
+
+.kora-modal-enter {
+  animation: koraModalEnter 0.24s var(--kora-ease) both;
+}
+
+.kora-toast-enter {
+  animation: koraToastEnter 0.24s var(--kora-ease) both;
+}
+
+/* Sleek Dark Shimmer Skeleton */
+@keyframes koraShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.kora-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(25, 38, 64, 0.6) 25%,
+    rgba(54, 197, 240, 0.12) 50%,
+    rgba(25, 38, 64, 0.6) 75%
+  );
+  background-size: 200% 100%;
+  animation: koraShimmer 1.3s linear infinite;
+}
+
+/* Mobile Nav Indicator Pop */
+@keyframes koraNavPop {
+  from { transform: scaleX(0.4); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+.kora-nav-indicator {
+  animation: koraNavPop 0.2s var(--kora-ease) both;
 }
 
 /* Custom subtle scrollbars */

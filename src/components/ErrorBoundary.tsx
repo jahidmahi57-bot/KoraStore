@@ -41,9 +41,14 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#080B18] text-slate-900 dark:text-[#F8FAFF] p-6">
-          <div className="max-w-md w-full rounded-2xl border border-slate-200 dark:border-[#293750] bg-white dark:bg-[#151F35] p-8 text-center">
-            <div className="w-12 h-12 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center mx-auto mb-4">
-              <AlertTriangle className="w-6 h-6" />
+          <div className="max-w-md w-full rounded-2xl border border-slate-200 dark:border-[#293750] bg-white dark:bg-[#151F35] p-8 text-center kora-screen-enter">
+            <img
+              src="/assets/korastore-icon.png"
+              alt="KoraStore"
+              className="w-14 h-14 rounded-[22%] object-contain bg-black mx-auto mb-4"
+            />
+            <div className="w-10 h-10 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center mx-auto mb-3">
+              <AlertTriangle className="w-5 h-5" />
             </div>
             <h1 className="text-xl font-bold mb-2">Something went wrong</h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">

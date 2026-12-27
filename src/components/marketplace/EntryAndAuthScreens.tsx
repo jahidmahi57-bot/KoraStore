@@ -18,11 +18,31 @@ function GoogleLogo({ className = 'w-5 h-5' }: { className?: string }) {
 // 1. Splash Screen
 export function SplashScreen() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#080B18] text-[#F8FAFF] p-6">
-      <BrandMark className="w-16 h-16 mb-5 shadow-xl shadow-[#2864F0]/25" />
-      <h1 className="font-display text-3xl font-bold tracking-tight">KoraStore</h1>
-      <p className="text-sm text-[#AAB8CC] mt-2">Independent Free Android App Marketplace</p>
-      <div className="mt-8 w-8 h-8 rounded-full border-2 border-[#2864F0]/30 border-t-[#36C5F0] animate-spin" />
+    <div className="min-h-[100dvh] w-full flex flex-col items-center justify-center bg-[#04071B] relative overflow-hidden">
+      {/* Ambient blurred full-bleed background so every phone/tablet/desktop fills edge-to-edge */}
+      <img
+        src="/assets/korastore-splash.png"
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+        className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-55 pointer-events-none select-none"
+      />
+      <div className="absolute inset-0 bg-[#04071B]/35 pointer-events-none" />
+
+      {/* Crisp uncropped VIP KoraStore poster */}
+      <img
+        src="/assets/korastore-splash.png"
+        alt="KoraStore — The Ultimate Android App Store"
+        draggable={false}
+        className="relative z-10 w-full max-w-[460px] h-[100dvh] object-contain kora-splash-logo select-none"
+      />
+
+      {/* Slim glowing loading indicator along safe bottom area */}
+      <div className="absolute z-20 bottom-6 sm:bottom-8 inset-x-0 flex justify-center pb-safe px-6 pointer-events-none">
+        <div className="w-44 h-1 rounded-full bg-white/15 backdrop-blur-sm overflow-hidden kora-splash-sub">
+          <div className="h-full w-1/2 rounded-full bg-gradient-to-r from-[#36C5F0] via-[#7957F5] to-[#FFB547] kora-load-bar" />
+        </div>
+      </div>
     </div>
   );
 }
@@ -55,21 +75,16 @@ export function OnboardingScreen() {
   return (
     <div className="min-h-screen bg-[#080B18] text-[#F8FAFF] flex items-center justify-center p-4 sm:p-8">
       <div className="w-full max-w-5xl rounded-3xl border border-[#293750] bg-[#151F35] overflow-hidden grid grid-cols-1 lg:grid-cols-2 items-stretch">
-        <div className="relative min-h-[260px] lg:min-h-[520px] bg-[#0D1424]">
+        <div className="relative flex flex-col items-center justify-center p-6 sm:p-8 bg-black min-h-[260px] lg:min-h-[520px]">
           <img
             src={MARKETPLACE_ASSETS.onboardingShowcase}
-            alt="KoraStore Android marketplace preview"
-            referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover"
+            alt="KoraStore Android marketplace showcase"
+            draggable={false}
+            className="w-full max-w-md object-contain select-none"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080B18]/90 via-[#080B18]/30 to-transparent" />
-          <div className="absolute top-6 left-6 flex items-center gap-2.5 text-white">
-            <BrandMark className="w-8 h-8" />
-            <span className="font-display font-bold text-lg">KoraStore</span>
-          </div>
-          <div className="absolute bottom-6 left-6 right-6 text-white">
-            <p className="text-xs text-[#36C5F0]">Independent marketplace · Free publishing for everyone</p>
-          </div>
+          <p className="mt-4 text-xs text-[#36C5F0] text-center">
+            Independent marketplace · Free publishing for everyone
+          </p>
         </div>
 
         <div className="p-8 sm:p-12 flex flex-col justify-between">
@@ -97,15 +112,17 @@ export function OnboardingScreen() {
               </button>
             </div>
 
-            <div className="w-12 h-12 rounded-2xl bg-[#192640] border border-[#293750] flex items-center justify-center mb-5">
-              {current.icon}
+            <div key={step} className="kora-screen-enter">
+              <div className="w-12 h-12 rounded-2xl bg-[#192640] border border-[#293750] flex items-center justify-center mb-5">
+                {current.icon}
+              </div>
+              <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-balance">
+                {current.title}
+              </h1>
+              <p className="text-sm sm:text-base text-[#AAB8CC] mt-4 leading-relaxed">
+                {current.desc}
+              </p>
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-balance">
-              {current.title}
-            </h1>
-            <p className="text-sm sm:text-base text-[#AAB8CC] mt-4 leading-relaxed">
-              {current.desc}
-            </p>
           </div>
 
           <div className="mt-10 space-y-3">
@@ -113,7 +130,7 @@ export function OnboardingScreen() {
               <button
                 type="button"
                 onClick={() => setStep((s) => s + 1)}
-                className="w-full h-12 rounded-xl nova-gradient-primary hover:opacity-95 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-opacity"
+                className="w-full h-12 rounded-xl nova-gradient-primary kora-btn-vip text-white text-sm font-semibold inline-flex items-center justify-center gap-2"
               >
                 Continue
                 <ArrowRight className="w-4 h-4" />
@@ -122,7 +139,7 @@ export function OnboardingScreen() {
               <button
                 type="button"
                 onClick={() => navigate('home')}
-                className="w-full h-12 rounded-xl nova-gradient-primary hover:opacity-95 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-opacity"
+                className="w-full h-12 rounded-xl nova-gradient-primary kora-btn-vip text-white text-sm font-semibold inline-flex items-center justify-center gap-2"
               >
                 Explore Marketplace
                 <ArrowRight className="w-4 h-4" />
@@ -212,7 +229,7 @@ export function RegisterScreen() {
           type="button"
           onClick={handleGoogle}
           disabled={loading}
-          className="w-full h-12 rounded-xl nova-gradient-primary hover:opacity-95 text-white text-sm font-semibold transition-opacity flex items-center justify-center gap-3 shadow-lg shadow-[#2864F0]/20 disabled:opacity-60"
+          className="w-full h-12 rounded-xl nova-gradient-primary kora-btn-vip text-white text-sm font-semibold flex items-center justify-center gap-3 shadow-lg shadow-[#2864F0]/25 disabled:opacity-60"
         >
           {loading ? (
             <Loader2 className="w-5 h-5 animate-spin" />
@@ -284,7 +301,7 @@ export function LoginScreen() {
           type="button"
           onClick={handleGoogle}
           disabled={loading}
-          className="w-full h-12 rounded-xl nova-gradient-primary hover:opacity-95 text-white text-sm font-semibold transition-opacity flex items-center justify-center gap-3 shadow-lg shadow-[#2864F0]/20 disabled:opacity-60"
+          className="w-full h-12 rounded-xl nova-gradient-primary kora-btn-vip text-white text-sm font-semibold flex items-center justify-center gap-3 shadow-lg shadow-[#2864F0]/25 disabled:opacity-60"
         >
           {loading ? (
             <Loader2 className="w-5 h-5 animate-spin" />

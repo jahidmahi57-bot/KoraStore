@@ -183,11 +183,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, [resolvedDark]);
 
-  // Brief startup splash screen -> Home directly (Onboarding remains reachable via Help/Tour)
+  // Fast VIP startup splash -> Home immediately
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setScreen((prev) => (prev === 'splash' ? 'home' : prev));
-    }, 650);
+    }, 420);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -381,14 +381,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (opts?.query !== undefined) setSearchQuery(opts.query);
       if (opts?.screenshotIdx !== undefined) setScreenshotIndex(opts.screenshotIdx);
       setScreen(nextScreen);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
     },
     []
   );
 
   const setMode = useCallback((nextMode: 'marketplace' | 'admin') => {
     setModeState(nextMode);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   const setTheme = useCallback(

@@ -18,24 +18,16 @@ import {
   Smartphone,
 } from 'lucide-react';
 
+export const KORA_LOGO_SRC = '/assets/korastore-icon.png';
+
 export function BrandMark({ className = 'w-8 h-8' }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 36 36"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="koraGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#2864F0" />
-          <stop offset="100%" stopColor="#7957F5" />
-        </linearGradient>
-      </defs>
-      <rect width="36" height="36" rx="10" fill="url(#koraGrad)" />
-      <path d="M12.5 10.5V25.5M23.5 10.5L13.5 18L23.5 25.5" stroke="white" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <img
+      src={KORA_LOGO_SRC}
+      alt="KoraStore"
+      draggable={false}
+      className={`${className} rounded-[22%] object-contain bg-black select-none shrink-0`}
+    />
   );
 }
 
@@ -197,14 +189,14 @@ export function LoadingGrid({ count = 6 }: { count?: number }) {
       {Array.from({ length: count }).map((_, idx) => (
         <div
           key={idx}
-          className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#151F35] p-4 animate-pulse"
+          className="rounded-2xl border border-slate-200 dark:border-[#293750] bg-white dark:bg-[#151F35] p-4"
         >
           <div className="flex items-start gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-slate-200 dark:bg-slate-800 shrink-0" />
+            <div className="w-12 h-12 rounded-xl bg-slate-200 dark:bg-transparent dark:kora-shimmer shrink-0" />
             <div className="flex-1 space-y-2 py-0.5">
-              <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-3/4" />
-              <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-1/2" />
-              <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-5/6 mt-2" />
+              <div className="h-4 bg-slate-200 dark:bg-transparent dark:kora-shimmer rounded w-3/4" />
+              <div className="h-3 bg-slate-200 dark:bg-transparent dark:kora-shimmer rounded w-1/2" />
+              <div className="h-3 bg-slate-200 dark:bg-transparent dark:kora-shimmer rounded w-5/6 mt-2" />
             </div>
           </div>
         </div>
@@ -228,9 +220,9 @@ export function Modal({
 }) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm kora-modal-backdrop">
       <div
-        className={`w-full ${wide ? 'max-w-2xl' : 'max-w-md'} rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#151F35] shadow-2xl max-h-[90vh] flex flex-col`}
+        className={`w-full ${wide ? 'max-w-2xl' : 'max-w-md'} rounded-2xl border border-slate-200 dark:border-[#293750] bg-white dark:bg-[#151F35] shadow-2xl max-h-[90vh] flex flex-col kora-modal-enter`}
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
           <h3 className="text-base font-semibold text-slate-900 dark:text-white">{title}</h3>
@@ -262,7 +254,7 @@ export function ToastContainer({ toasts, onDismiss }: { toasts: ToastMessage[]; 
       {toasts.map((t) => (
         <div
           key={t.id}
-          className={`pointer-events-auto flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm shadow-lg ${
+          className={`pointer-events-auto kora-toast-enter flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm shadow-lg ${
             t.type === 'success'
               ? 'bg-white dark:bg-[#151F35] border-emerald-500/40 text-slate-900 dark:text-slate-100'
               : t.type === 'error'

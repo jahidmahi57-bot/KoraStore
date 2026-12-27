@@ -57,10 +57,11 @@ export function MarketplaceShell({ children }: { children: React.ReactNode }) {
   // Enforce Owner-controlled Maintenance Mode for non-admin visitors
   if (storeSettings.maintenanceMode && !isOwnerAdmin && screen !== 'login') {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#080B18] text-[#F8FAFF] p-5">
-        <div className="w-full max-w-md rounded-3xl border border-[#293750] bg-[#151F35] p-7 text-center space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#FFB547]/15 text-[#FFB547] flex items-center justify-center mx-auto">
-            <AlertTriangle className="w-6 h-6" />
+      <div className="min-h-[100dvh] flex items-center justify-center bg-[#080B18] kora-ambient-bg text-[#F8FAFF] p-5">
+        <div className="w-full max-w-md rounded-3xl border border-[#293750] bg-[#151F35] p-7 text-center space-y-4 kora-screen-enter">
+          <BrandMark className="w-16 h-16 mx-auto" />
+          <div className="w-10 h-10 rounded-xl bg-[#FFB547]/15 text-[#FFB547] flex items-center justify-center mx-auto">
+            <AlertTriangle className="w-5 h-5" />
           </div>
           <h1 className="font-display text-2xl font-bold">{storeSettings.storeName || 'KoraStore'} Maintenance</h1>
           <p className="text-sm text-[#AAB8CC] leading-relaxed">
@@ -79,7 +80,7 @@ export function MarketplaceShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F7FC] dark:bg-[#080B18] text-slate-900 dark:text-[#F8FAFF]">
+    <div className="min-h-screen flex flex-col bg-[#F4F7FC] dark:bg-[#080B18] kora-ambient-bg text-slate-900 dark:text-[#F8FAFF]">
       {/* Clean Top Bar */}
       <header className="sticky top-0 z-30 h-16 border-b border-slate-200 dark:border-[#293750]/80 bg-white/95 dark:bg-[#0D1424]/95 backdrop-blur-md">
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
@@ -139,7 +140,7 @@ export function MarketplaceShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => navigate(user ? 'profile' : 'login')}
-              className="px-4 py-2 rounded-xl nova-gradient-primary hover:opacity-95 text-white text-sm font-semibold transition-opacity whitespace-nowrap shrink-0"
+              className="px-4 py-2 rounded-xl nova-gradient-primary kora-btn-vip text-white text-sm font-semibold whitespace-nowrap shrink-0"
             >
               {user ? (profile?.displayName?.split(' ')[0] || 'Account') : 'Sign In'}
             </button>
@@ -206,11 +207,16 @@ export function MarketplaceShell({ children }: { children: React.ReactNode }) {
                 key={tab.id}
                 type="button"
                 onClick={() => navigate(tab.id)}
-                className={`flex flex-col items-center justify-center min-h-[44px] text-[11px] font-medium transition-colors ${
+                className={`relative flex flex-col items-center justify-center min-h-[44px] text-[11px] font-medium transition-all duration-150 active:scale-95 ${
                   active ? 'text-[#2864F0] dark:text-[#36C5F0]' : 'text-slate-500 dark:text-[#AAB8CC]'
                 }`}
               >
-                {tab.icon}
+                {active && (
+                  <span className="kora-nav-indicator absolute top-0 w-10 h-0.5 rounded-full bg-gradient-to-r from-[#36C5F0] to-[#7957F5]" />
+                )}
+                <span className={`transition-transform duration-150 ${active ? '-translate-y-0.5' : ''}`}>
+                  {tab.icon}
+                </span>
                 <span className="mt-1 whitespace-nowrap">{tab.label}</span>
               </button>
             );

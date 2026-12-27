@@ -38,11 +38,15 @@ import {
 } from './components/marketplace/DeveloperPortalScreens';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 
-function NovaStoreRouter() {
+function KoraStoreRouter() {
   const { mode, screen } = useApp();
 
   if (mode === 'admin') {
-    return <AdminDashboard />;
+    return (
+      <div className="kora-screen-enter">
+        <AdminDashboard />
+      </div>
+    );
   }
 
   if (screen === 'splash') {
@@ -50,7 +54,11 @@ function NovaStoreRouter() {
   }
 
   if (screen === 'onboarding') {
-    return <OnboardingScreen />;
+    return (
+      <div className="kora-screen-enter">
+        <OnboardingScreen />
+      </div>
+    );
   }
 
   let content;
@@ -122,14 +130,20 @@ function NovaStoreRouter() {
       content = <HomeScreen />;
   }
 
-  return <MarketplaceShell>{content}</MarketplaceShell>;
+  return (
+    <MarketplaceShell>
+      <div key={screen} className="kora-screen-enter">
+        {content}
+      </div>
+    </MarketplaceShell>
+  );
 }
 
 export default function App() {
   return (
     <ErrorBoundary>
       <AppProvider>
-        <NovaStoreRouter />
+        <KoraStoreRouter />
       </AppProvider>
     </ErrorBoundary>
   );

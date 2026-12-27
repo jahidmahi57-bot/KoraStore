@@ -41,7 +41,7 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGri
 import { useApp } from '../AppContext';
 import { AdminAuthGate } from './AdminAuthGate';
 import { AdminAppEditor } from './AdminAppEditor';
-import { AppIcon, EmptyState, StarRating, Modal } from '../ui/Primitives';
+import { AppIcon, BrandMark, EmptyState, StarRating, Modal } from '../ui/Primitives';
 import {
   subscribeAllAppsAdmin,
   subscribeAllReportsAdmin,
@@ -487,9 +487,12 @@ function AdminConsoleInner() {
     <div className="min-h-screen flex bg-[#080B18] text-[#F8FAFF] overflow-x-hidden">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex w-64 shrink-0 flex-col border-r border-[#293750] bg-[#0D1424] p-4 sticky top-0 h-screen">
-        <div className="px-2 pb-4 mb-3 border-b border-[#293750]">
-          <p className="font-display text-base font-bold text-[#F8FAFF]">KoraStore Admin</p>
-          <p className="text-xs text-[#AAB8CC] truncate mt-0.5">{user?.email}</p>
+        <div className="px-2 pb-4 mb-3 border-b border-[#293750] flex items-center gap-2.5">
+          <BrandMark className="w-9 h-9" />
+          <div className="min-w-0">
+            <p className="font-display text-base font-bold text-[#F8FAFF] truncate">KoraStore Admin</p>
+            <p className="text-xs text-[#AAB8CC] truncate">{user?.email}</p>
+          </div>
         </div>
 
         <nav className="flex-1 space-y-0.5 overflow-y-auto">
@@ -657,7 +660,7 @@ function AdminConsoleInner() {
               <Loader2 className="w-7 h-7 animate-spin text-[#36C5F0]" />
             </div>
           ) : (
-            <>
+            <div key={adminSection} className="kora-screen-enter">
               {/* OVERVIEW / DASHBOARD */}
               {adminSection === 'overview' && (
                 <div className="space-y-6">
@@ -1760,7 +1763,7 @@ function AdminConsoleInner() {
                   </div>
                 </div>
               )}
-            </>
+            </div>
           )}
         </main>
       </div>
@@ -1783,11 +1786,16 @@ function AdminConsoleInner() {
                   setAdminSection(tab.id);
                 }
               }}
-              className={`relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors ${
+              className={`relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-all duration-150 active:scale-95 ${
                 active ? 'text-[#36C5F0]' : 'text-[#AAB8CC]'
               }`}
             >
-              {tab.icon}
+              {active && (
+                <span className="kora-nav-indicator absolute top-0 w-10 h-0.5 rounded-full bg-gradient-to-r from-[#36C5F0] to-[#7957F5]" />
+              )}
+              <span className={`transition-transform duration-150 ${active ? '-translate-y-0.5' : ''}`}>
+                {tab.icon}
+              </span>
               <span>{tab.label}</span>
               {tab.badge !== undefined && (
                 <span className="absolute top-1.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-[#FFB547] text-[#080B18] text-[9px] font-bold flex items-center justify-center">

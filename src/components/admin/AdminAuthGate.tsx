@@ -9,6 +9,7 @@ import {
   verifyAdminPasskey,
   type AdminSessionStatus,
 } from '../../lib/adminApi';
+import { BrandMark } from '../ui/Primitives';
 
 export function AdminAuthGate({ children }: { children: React.ReactNode }) {
   const { user, isOwnerAdmin, setMode, navigate, logout, notify } = useApp();
@@ -57,8 +58,9 @@ export function AdminAuthGate({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-slate-50 dark:bg-[#080B18] text-slate-600 dark:text-slate-400">
-        <Loader2 className="w-7 h-7 animate-spin text-blue-500" />
+      <div className="min-h-[100dvh] flex flex-col items-center justify-center gap-4 bg-[#080B18] kora-ambient-bg text-[#AAB8CC]">
+        <BrandMark className="w-16 h-16 kora-splash-logo" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#36C5F0]" />
         <p className="text-xs">Verifying Owner Admin session...</p>
       </div>
     );
@@ -215,11 +217,14 @@ export function AdminAuthGate({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#080B18] p-4 sm:p-6">
-      <div className="w-full max-w-lg rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#151F35] p-6 sm:p-8 space-y-6">
+      <div className="w-full max-w-lg rounded-3xl border border-slate-200 dark:border-[#293750] bg-white dark:bg-[#151F35] p-6 sm:p-8 space-y-6 kora-screen-enter">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <div className="w-11 h-11 rounded-2xl bg-violet-500/10 text-violet-500 flex items-center justify-center mb-3">
-              <ShieldCheck className="w-6 h-6" />
+            <div className="flex items-center gap-3 mb-3">
+              <BrandMark className="w-11 h-11" />
+              <div className="w-9 h-9 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
             </div>
             <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
               Secondary Admin Verification

@@ -41,6 +41,21 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Apply KoraStore app icon to Android APK
+        run: |
+          if [ -f "public/assets/korastore-icon.png" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for spec in "mipmap-mdpi:48" "mipmap-hdpi:72" "mipmap-xhdpi:96" "mipmap-xxhdpi:144" "mipmap-xxxhdpi:192"; do
+              dir="${spec%%:*}"
+              size="${spec##*:}"
+              mkdir -p "android/app/src/main/res/${dir}"
+              convert public/assets/korastore-icon.png -resize "${size}x${size}" "android/app/src/main/res/${dir}/ic_launcher.png"
+              convert public/assets/korastore-icon.png -resize "${size}x${size}" "android/app/src/main/res/${dir}/ic_launcher_round.png"
+              convert public/assets/korastore-icon.png -resize "${size}x${size}" "android/app/src/main/res/${dir}/ic_launcher_foreground.png"
+            done
+          fi
+
       - name: Compile debug APK
         working-directory: android
         run: |
