@@ -1,0 +1,13 @@
+{
+  "appId": "com.korastore.marketplace",
+  "appName": "KoraStore",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "url": "https://ais-pre-tzjdjsnqezfgve5iuluzvk-940976466800.asia-east1.run.app",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

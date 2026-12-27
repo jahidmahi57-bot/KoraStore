@@ -1,0 +1,6 @@
+{
+  "name": "NovaStore",
+  "description": "Independent Android application discovery marketplace with official Google Play links and a secure Owner Admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

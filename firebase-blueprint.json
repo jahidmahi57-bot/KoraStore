@@ -1,0 +1,339 @@
+{
+  "entities": {
+    "AdminAccount": {
+      "title": "AdminAccount",
+      "description": "Authorized Owner Admin account record controlling administrative access.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["owner"] },
+        "otpEnabled": { "type": "boolean" },
+        "sessionEpoch": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "otpEnabled", "sessionEpoch", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered marketplace user account profile (PII isolated to owner and admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 600 },
+        "themePreference": { "type": "string", "enum": ["dark", "light", "system"] },
+        "notificationsEnabled": { "type": "boolean" },
+        "language": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "role": { "type": "string", "enum": ["user"] },
+        "sessionEpoch": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "themePreference", "notificationsEnabled", "language", "accountStatus", "role", "sessionEpoch", "createdAt", "updatedAt"]
+    },
+    "DeveloperProfile": {
+      "title": "DeveloperProfile",
+      "description": "Free developer registration profile for verified users submitting Android apps.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "contactEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "website": { "type": "string", "maxLength": 400 },
+        "privacyPolicyUrl": { "type": "string", "maxLength": 500 },
+        "agreementAccepted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "contactEmail", "website", "privacyPolicyUrl", "agreementAccepted", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Application taxonomy category managed exclusively by the Owner Admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 48, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 240 },
+        "iconKey": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "displayOrder": { "type": "number" },
+        "appCount": { "type": "number" },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "description", "iconKey", "displayOrder", "appCount", "createdAt", "updatedAt"]
+    },
+    "AppListing": {
+      "title": "AppListing",
+      "description": "Independent Android application listing supporting free developer submissions, declarations, checksums, and HTTPS download links.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "packageName": { "type": "string", "minLength": 5, "maxLength": 120, "pattern": "^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+$" },
+        "developerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "shortSummary": { "type": "string", "maxLength": 180 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "versionCode": { "type": "number" },
+        "minAndroidVersion": { "type": "string", "maxLength": 32 },
+        "architecture": { "type": "string", "maxLength": 64 },
+        "whatsNew": { "type": "string", "maxLength": 1500 },
+        "iconUrl": { "type": "string", "maxLength": 600 },
+        "screenshots": { "type": "array" },
+        "privacyPolicyUrl": { "type": "string", "maxLength": 500 },
+        "googlePlayUrl": { "type": "string", "maxLength": 600 },
+        "downloadUrl": { "type": "string", "maxLength": 600 },
+        "downloadSize": { "type": "string", "maxLength": 32 },
+        "sha256": { "type": "string", "maxLength": 128 },
+        "sourceType": { "type": "string", "enum": ["direct", "apk", "web"] },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contentRating": { "type": "string", "maxLength": 48 },
+        "targetAudience": { "type": "string", "maxLength": 64 },
+        "permissionsDeclared": { "type": "array" },
+        "dataSafetyDeclared": { "type": "array" },
+        "copyrightAccepted": { "type": "boolean" },
+        "testingConfirmed": { "type": "boolean" },
+        "scanStatus": { "type": "string", "enum": ["unavailable", "pending", "passed", "flagged"] },
+        "scanNote": { "type": "string", "maxLength": 300 },
+        "submitterEmail": { "type": "string", "maxLength": 160 },
+        "rejectionNote": { "type": "string", "maxLength": 500 },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "pending", "under_review", "changes_requested", "approved", "published", "rejected", "suspended", "removed", "unpublished"]
+        },
+        "isPopular": { "type": "boolean" },
+        "isTrending": { "type": "boolean" },
+        "averageRating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "clickCount": { "type": "number" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "packageName", "developerName", "categoryId", "categoryName", "shortSummary", "description", "version", "iconUrl", "screenshots", "privacyPolicyUrl", "googlePlayUrl", "status", "isPopular", "isTrending", "averageRating", "reviewCount", "clickCount", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AppVersion": {
+      "title": "AppVersion",
+      "description": "Release history record for an Android application listing.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "packageName": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "versionCode": { "type": "number" },
+        "releaseNotes": { "type": "string", "maxLength": 1500 },
+        "downloadUrl": { "type": "string", "maxLength": 600 },
+        "downloadSize": { "type": "string", "maxLength": 32 },
+        "sha256": { "type": "string", "maxLength": 128 },
+        "minAndroidVersion": { "type": "string", "maxLength": 32 },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "pending", "under_review", "changes_requested", "approved", "published", "rejected", "suspended", "removed", "unpublished"]
+        },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "packageName", "version", "versionCode", "releaseNotes", "downloadUrl", "downloadSize", "sha256", "minAndroidVersion", "status", "createdBy", "createdAt"]
+    },
+    "DownloadRecord": {
+      "title": "DownloadRecord",
+      "description": "Private per-user download history event with APK checksum.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "appIconUrl": { "type": "string", "maxLength": 600 },
+        "packageName": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "versionCode": { "type": "number" },
+        "downloadUrl": { "type": "string", "maxLength": 600 },
+        "sha256": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["started", "completed", "failed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "appId", "appName", "appIconUrl", "packageName", "version", "versionCode", "downloadUrl", "sha256", "status", "createdAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global marketplace configuration and maintenance mode state.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "storeDescription": { "type": "string", "maxLength": 300 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "supportUrl": { "type": "string", "maxLength": 500 },
+        "privacyPolicyUrl": { "type": "string", "maxLength": 500 },
+        "termsUrl": { "type": "string", "maxLength": 500 },
+        "maxUploadSizeMb": { "type": "number" },
+        "maintenanceMode": { "type": "boolean" },
+        "maintenanceMessage": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "storeDescription", "contactEmail", "supportUrl", "privacyPolicyUrl", "termsUrl", "maxUploadSizeMb", "maintenanceMode", "maintenanceMessage", "updatedAt"]
+    },
+    "SecurityScanRecord": {
+      "title": "SecurityScanRecord",
+      "description": "Admin-recorded file scan or unavailable-scanner audit record.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "versionCode": { "type": "number" },
+        "sha256": { "type": "string", "maxLength": 128 },
+        "fileFormat": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "status": { "type": "string", "enum": ["unavailable", "pending", "passed", "flagged"] },
+        "scannerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "versionCode", "sha256", "fileFormat", "status", "scannerName", "summary", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User rating and review for a published Android application listing.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "title": { "type": "string", "maxLength": 100 },
+        "body": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["visible", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "userId", "authorName", "rating", "title", "body", "status", "createdAt", "updatedAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User-saved favorite app reference keyed by userId_appId.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "appIconUrl": { "type": "string", "maxLength": 600 },
+        "developerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "categoryName": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "appId", "appName", "appIconUrl", "developerName", "categoryName", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Marketplace announcement or user notification delivered from Admin or system events.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "type": { "type": "string", "enum": ["release", "update", "security", "review", "system"] },
+        "relatedAppId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "title", "message", "type", "relatedAppId", "read", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User complaint, listing report, or support inquiry routed to the Owner Admin.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetType": { "type": "string", "enum": ["app", "review", "support"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "targetLabel": { "type": "string", "maxLength": 120 },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "details": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["open", "reviewing", "resolved", "dismissed"] },
+        "adminNote": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reporterName", "targetType", "targetId", "targetLabel", "reason", "details", "status", "adminNote", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable administrative audit trail record.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetType": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorEmail", "action", "targetType", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "AdminAccount" },
+      "description": "Owner Admin account metadata and session epoch."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Registered marketplace user profiles."
+    },
+    "/developers/{devId}": {
+      "schema": { "$ref": "DeveloperProfile" },
+      "description": "Registered free developer accounts."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "Category" },
+      "description": "Application categories visible to all marketplace visitors."
+    },
+    "/apps/{appId}": {
+      "schema": { "$ref": "AppListing" },
+      "description": "Application listings; public visitors read only published listings."
+    },
+    "/appVersions/{versionId}": {
+      "schema": { "$ref": "AppVersion" },
+      "description": "Published and pending release versions per application."
+    },
+    "/downloads/{downloadId}": {
+      "schema": { "$ref": "DownloadRecord" },
+      "description": "Private per-user download history."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "StoreSettings" },
+      "description": "Publicly readable store settings and maintenance flag managed by Owner Admin."
+    },
+    "/securityScans/{scanId}": {
+      "schema": { "$ref": "SecurityScanRecord" },
+      "description": "Admin-only security scan audit entries."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "Review" },
+      "description": "User reviews for published apps."
+    },
+    "/favorites/{favoriteId}": {
+      "schema": { "$ref": "Favorite" },
+      "description": "Per-user saved apps keyed deterministically."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "NotificationItem" },
+      "description": "Broadcast and user-targeted notifications."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "Report" },
+      "description": "User reports, complaints, and help/support tickets."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "ActivityLog" },
+      "description": "Immutable Owner Admin activity logs."
+    }
+  }
+}

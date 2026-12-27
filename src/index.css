@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-nova-bg: #080B18;
+  --color-nova-bg2: #0D1424;
+  --color-nova-card: #151F35;
+  --color-nova-elevated: #192640;
+  --color-nova-input: #0B1220;
+  --color-nova-border: #293750;
+  --color-nova-blue: #2864F0;
+  --color-nova-purple: #7957F5;
+  --color-nova-violet: #A78BFA;
+  --color-nova-cyan: #36C5F0;
+  --color-nova-text: #F8FAFF;
+  --color-nova-muted: #AAB8CC;
+  --color-nova-success: #20C997;
+  --color-nova-warning: #FFB547;
+  --color-nova-error: #F05A71;
+}
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    background-color: #080B18;
+  }
+
+  html:not(.dark) {
+    background-color: #F4F7FC;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.nova-gradient-primary {
+  background: linear-gradient(135deg, #2864F0 0%, #7957F5 100%);
+}
+
+.nova-gradient-highlight {
+  background: linear-gradient(135deg, #0D1424 0%, #152D5A 55%, #165B7D 100%);
+}
+
+.nova-gradient-success {
+  background: linear-gradient(135deg, #0B4F3E 0%, #20C997 100%);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(170, 184, 204, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(170, 184, 204, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
